@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TWINLIGHT — Spot the Difference</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👁️</text></svg>">
+<link rel="stylesheet" href="src/style.css"></head>
+<body>
+<main id="app">
+ <header>
+  <div><h1>TWINLIGHT</h1><p>Two pictures. One is lying. Find every difference.</p></div>
+  <div class="hud">
+   <div><span>LEVEL</span><b id="level">1 / 6</b></div>
+   <div><span>FOUND</span><b id="found">0 / 5</b></div>
+   <div><span>TIME</span><b id="time">90</b></div>
+   <div><span>SCORE</span><b id="score">0</b></div>
+   <div><span>BEST</span><b id="best">0</b></div>
+  </div>
+ </header>
+ <div id="bar"><i id="barFill"></i></div>
+ <section id="stage">
+  <canvas id="game" width="1160" height="470" tabindex="0" aria-label="Spot the difference game. Click a difference in either picture, or move the ring with arrow keys and press Enter."></canvas>
+  <div id="overlay">
+   <div class="card">
+    <div class="eyebrow" id="ovEyebrow">A GAME OF SHARP EYES</div>
+    <h2 id="ovTitle">Spot the difference</h2>
+    <p id="ovText">Compare the twin pictures and click each change — in either panel. Wrong clicks cost 5 seconds. Hints are precious: three per level.</p>
+    <div class="diffs" role="group" aria-label="Difficulty">
+      <button data-diff="calm">Calm · 4 diffs</button>
+      <button data-diff="keen" class="sel">Keen · 5 diffs</button>
+      <button data-diff="hawk">Hawk · 7 diffs</button>
+    </div>
+    <button id="startBtn" class="primary">▶ Start level 1</button>
+    <p class="keys">Mouse / touch · Arrow keys + Enter · H hint · P pause · M mute</p>
+   </div>
+  </div>
+ </section>
+ <footer>
+  <div id="msg">Pick a difficulty, then start.</div>
+  <div class="btns">
+   <button id="hintBtn">💡 Hint (<span id="hints">3</span>)</button>
+   <button id="pauseBtn">⏸ Pause</button>
+   <button id="restartBtn">↻ Restart level</button>
+   <button id="soundBtn">🔊 Sound</button>
+  </div>
+ </footer>
+ <div id="dots" aria-label="Level progress"></div>
+</main>
+<script type="module" src="src/game.js"></script>
+</body></html>
